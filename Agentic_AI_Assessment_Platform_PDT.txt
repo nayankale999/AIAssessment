@@ -1,0 +1,501 @@
+PRODUCT AND DELIVERY TEMPLATE
+
+Agentic AI Assessment Platform
+System blueprint for a medium-enterprise platform that uses orchestrated agents to assess organisational AI readiness, score maturity, collect evidence, and generate downloadable reports.
+
+What changes from the original PDT?
+• The previous document described the assessment product itself; this version describes the agentic system that performs the assessment end to end.
+• The centre of gravity moves from static questionnaire design to orchestration, evidence collection, scoring, recommendation generation, and controlled report production.
+• Human reviewers remain in the loop for scope approval, score override, high-risk findings, and final report sign-off.
+
+Prepared on
+9 April 2026
+Intended use
+Internal blueprint for building and piloting the platform
+
+1. Executive summary
+This PDT defines an agentic assessment platform for medium enterprises. The platform should guide a respondent through an AI readiness assessment, adapt questions to the chosen scope, prepare interview packs, gather supporting evidence, score maturity across defined domains, and generate a downloadable report and source pack.
+The system is designed for assessments at organisation, business unit, department, process, region, country, or market level. It captures required respondent fields - full name, work email, and organisation - while allowing an optional phone number and additional scope tags for richer analytics.
+The design lineage combines three recurring consultancy patterns: McKinsey’s six value-capture dimensions for AI transformations, Deloitte’s readiness areas spanning strategy, people, process, data, technology and ethical implications, and BCG’s five-pillar responsible AI lens. This system extends those patterns with agentic orchestration, evidence confidence, human approval gates, and report automation.
+Core system outcome
+• Turn a consultancy-style AI maturity assessment into a repeatable, evidence-backed digital service.
+• Allow respondents to complete the core instrument in roughly 12 to 18 minutes, with optional interviews and evidence uploads extending the depth of the assessment.
+• Produce decision-ready outputs rather than just raw scores: scorecards, findings, recommendations, roadmap actions, and a cited source index.
+
+2. Objectives, users, and scope
+Objectives
+• Create a consistent baseline of AI readiness across medium enterprises and across internal slices such as department, process, region, country, or market.
+• Reduce dependence on purely self-reported scoring by combining survey responses, interview evidence, and source-backed challenge logic.
+• Provide leadership with a simple overall maturity score, while giving delivery teams concrete capability gaps and next actions.
+• Generate downloadable outputs suitable for client sharing, internal planning, and repeated reassessment over time.
+Primary users
+Role
+Primary need
+Enterprise respondent
+Completes the guided assessment and provides context for one selected scope.
+Assessment admin / consultant
+Launches assessments, reviews evidence, conducts interviews, and approves final outputs.
+Leadership consumer
+Reads the scorecard, findings, and roadmap rather than completing the questionnaire.
+Platform owner
+Configures domains, weights, question variants, benchmarks, templates, and access controls.
+
+Assessment scopes the system must support
+• Organisation-wide assessment.
+• Business unit or department assessment.
+• Process or workflow assessment, for example claims handling, finance close, onboarding, or sales proposal generation.
+• Geographic slice assessment by region, country, or market.
+• Repeated assessments over time for trend analysis.
+Required respondent and scope fields
+Field
+Status
+Notes
+Full name
+Required
+Stored against the assessment record and shown on the report cover.
+Work email
+Required
+Used for assessment ownership, report delivery, and future reassessment invitations.
+Phone number
+Optional
+Used only for contact or follow-up scheduling when enabled by the client.
+Organisation
+Required
+Primary company or operating entity under assessment.
+Job title / role
+Recommended
+Useful for analytics and respondent-weighting logic.
+Primary scope
+Required
+Organisation, region, country, market, department, or process.
+Department / function
+Conditional
+Required if scope is not organisation-wide.
+Region / country / market tags
+Recommended
+Enables cross-cut reporting and filtering.
+Process / workflow name
+Recommended
+Important for process-level assessments.
+
+3. Design lineage and assessment model
+The platform should not present itself as a copy of any consultancy framework. Instead, it should synthesise public patterns into a practical operating model for medium enterprises.
+Design input
+How it informs the system
+McKinsey
+Use six transformation dimensions - strategy, talent, operating model, technology, data, and adoption/scaling - as the backbone for value capture.
+Deloitte
+Use readiness lenses spanning strategy, people, processes, data, technology/platforms, and ethics/governance to ensure balanced coverage.
+BCG
+Use responsible AI pillars to avoid maturity inflation where governance, risk, or oversight are weak.
+Agentic extension
+Add orchestration, evidence confidence, adaptive questioning, human approval gates, and automated report/source generation.
+
+Recommended eight scoring domains
+Domain
+Weight
+What the score represents
+Strategy and business value
+15%
+Clarity of AI ambition, business case, value targets, and sponsorship.
+Use cases and process opportunity
+10%
+Identification and prioritisation of concrete workflow opportunities.
+Operating model and governance
+15%
+Decision rights, ownership, escalation, governance cadence, and controls.
+Data foundations
+15%
+Availability, quality, lineage, access, and usability of data for AI.
+Technology and architecture
+15%
+Platforms, integrations, environments, tooling, observability, and security architecture.
+Risk, security, and responsible AI
+15%
+Policy, risk controls, human oversight, legal review, and third-party assurance.
+People, skills, and change
+10%
+Training, role design, adoption, manager enablement, and resistance handling.
+Delivery and scaling discipline
+5%
+Pilot-to-production discipline, reusable assets, change management, and measurement.
+
+Scoring logic
+• Each scored question uses a five-point maturity scale mapped to 0, 25, 50, 75, or 100. Half steps may be permitted where evidence supports an in-between position.
+• Each domain score is the weighted average of its questions. The overall score is the weighted average of domain scores.
+• Each answer also receives an evidence confidence flag: documented, partially evidenced, or self-reported only.
+• Optional gating rule: if Data foundations or Risk, security, and responsible AI scores below 40, the overall band cannot exceed Operational.
+Suggested maturity bands
+Score band
+Label
+Interpretation
+0-24
+Nascent
+Ad hoc experimentation, weak governance, and limited enterprise readiness.
+25-49
+Emerging
+Early use cases and pockets of capability, but inconsistent controls and limited scale.
+50-69
+Operational
+Defined approach, active deployment, but uneven repeatability or foundational weaknesses remain.
+70-84
+Scaled
+Capabilities are repeatable across functions with clear governance and measurable value.
+85-100
+Leading
+AI is embedded into operating rhythm with evidence-backed controls and systematic scaling.
+
+4. End-to-end workflow
+The recommended service flow has six stages. The platform should feel lightweight to the respondent, but deep enough for an administrator or consultant to challenge unsupported claims.
+
+Figure 1. Assessment flow from intake to report generation.
+Activities and deliverables by phase
+Phase
+Key activities
+Primary deliverables
+1. Intake and scope
+• Capture respondent identity and consent
+• Capture organisation and assessment scope
+• Validate required fields
+• Assessment record
+• Scope tags
+• Consent log
+2. Guided assessment
+• Present core question bank
+• Adapt follow-up prompts
+• Store comments and confidence
+• Completed questionnaire
+• Response confidence log
+3. Interview and evidence
+• Generate interview pack
+• Capture interview notes
+• Upload or link policies, artefacts, screenshots, or references
+• Interview summaries
+• Evidence register
+4. Scoring and calibration
+• Apply scoring rules
+• Flag low-confidence answers
+• Escalate high-risk contradictions
+• Domain scores
+• Overall score
+• Red-flag list
+5. Recommendations
+• Generate tailored actions
+• Prioritise use cases
+• Draft 90 / 180 / 365 day roadmap
+• Recommendations pack
+• Priority roadmap
+6. Report and sources
+• Assemble executive report
+• Attach scoring appendix
+• Provide cited source library
+• Downloadable PDF or DOCX
+• Source index
+• Admin dashboard record
+
+5. Agentic system architecture
+A supervisor agent or workflow orchestrator should control task routing, state management, retries, and human approvals. Specialist agents should perform bounded tasks rather than act autonomously without control.
+
+Figure 2. Recommended agent and data architecture.
+Agent catalogue
+Agent
+Objective
+Activities
+Tools / data
+Output
+Intake agent
+Validate identity, scope, and consent.
+• Form validation
+• Duplicate-check respondents
+• Enforce required fields
+• Form engine
+• CRM / user lookup
+• Consent templates
+Validated assessment record
+Questionnaire agent
+Run the core question flow and choose follow-up probes.
+• Serve question variants by scope
+• Detect contradictions
+• Capture comments
+• Question bank
+• Prompt templates
+• Rules engine
+Completed survey and notes
+Interview agent
+Prepare and summarise interviews.
+• Build role-specific interview guides
+• Produce follow-up probes
+• Summarise meetings
+• Interview templates
+• Transcription service
+• Note parser
+Interview pack and summary
+Evidence agent
+Collect and organise support material.
+• Accept uploads and URLs
+• Tag evidence to domains
+• Assess confidence
+• Document store
+• RAG retrieval
+• Evidence metadata model
+Evidence register
+Scoring agent
+Apply maturity logic in a controlled way.
+• Map answers to scores
+• Run gating rules
+• Flag low-confidence domains
+• Scoring rules
+• Confidence model
+• Benchmark tables
+Domain and overall scores
+Recommendation agent
+Turn results into actions.
+• Generate findings
+• Prioritise capability investments
+• Draft roadmap
+• Playbooks
+• Use case library
+• Recommendation templates
+Recommendations and roadmap
+Report agent
+Generate final outputs.
+• Create executive summary
+• Render scorecards and appendices
+• Compile source index
+• DOCX / PDF generator
+• Charts
+• Template engine
+Downloadable report pack
+QA / governance agent
+Challenge the output before release.
+• Check missing fields
+• Check unsupported assertions
+• Check policy red flags
+• Policy rules
+• Validation checks
+• Approval workflow
+Release-ready assessment
+
+Human-in-the-loop checkpoints
+• Scope approval before the questionnaire is launched, especially for large organisation-wide assessments.
+• Interview approval where the platform proposes follow-up interviews or evidence requests.
+• Score override approval where a consultant or internal assessor needs to correct an obviously inflated or understated score.
+• Mandatory review for high-risk findings, especially where legal, security, or regulatory exposure is indicated.
+• Final report sign-off before any PDF or DOCX is released externally.
+6. Questionnaire and interview content
+The system should maintain the questionnaire as a governed asset, not as hard-coded UI text. Each question should include domain, weight, response scale, help text, scope variants, and probe prompts.
+Core question bank structure
+Field
+Purpose
+Question ID
+Stable internal identifier for analytics and version control.
+Domain
+One of the eight scoring domains.
+Prompt
+Primary question presented to the respondent.
+Scope variants
+Alternative wording by organisation, department, process, region, or market scope.
+Response type
+Usually 1-5 maturity scale, but may also include multi-select or free text.
+Evidence prompt
+What proof, artefact, or example would strengthen the answer.
+Follow-up probes
+Conditional questions used by the questionnaire agent or interview agent.
+Weight
+Contribution to domain score.
+
+Illustrative scored questions by domain
+Strategy and business value
+• Is there a defined AI ambition linked to measurable business outcomes for the selected scope?
+• Are there named sponsors and owners accountable for value delivery?
+• Are use cases prioritised by value, feasibility, and risk rather than enthusiasm alone?
+Operating model and governance
+• Are decision rights for approving AI use cases, tools, and releases clearly defined?
+• Is there a governance forum or control cadence for AI initiatives?
+• Can the business distinguish between experimentation, internal productivity use, and customer-impacting deployment?
+Data foundations
+• Are the key datasets required for priority use cases accessible, trusted, and usable?
+• Is data ownership clear for the selected scope?
+• Can the organisation evidence data quality or lineage for material AI decisions?
+Risk, security, and responsible AI
+• Are acceptable-use rules, approval thresholds, and exception handling defined?
+• Is there a method to assess third-party models or tools before they access data or workflows?
+• Could the organisation explain, defend, or reconstruct a material AI-assisted decision if challenged?
+Interview question bank
+Interview type
+Illustrative questions
+Leadership / sponsor
+• What outcomes do you expect AI to move in the next 12 months?
+• Where is the organisation overestimating readiness?
+• Which decisions require central governance and which should stay in the business?
+Business function owner
+• Which processes create the most friction, rework, or knowledge bottlenecks today?
+• Where could AI materially reduce effort, cycle time, or error rate?
+• What local or market-specific constraints would limit adoption?
+Data / architecture
+• Which datasets are genuinely usable for priority use cases?
+• What integration, environment, or monitoring gaps would slow scale-up?
+• How are models, prompts, workflows, or agents versioned and controlled?
+Risk / legal / security
+• What are the highest-likelihood failure modes for AI in this organisation?
+• How are exceptions and policy breaches handled?
+• What evidence would be needed to defend an AI decision to a regulator, client, or board?
+People / change
+• Which roles need new skills most urgently?
+• How are managers and end users being prepared for adoption?
+• How will resistance or shadow AI behaviour be detected and handled?
+
+7. Deliverables the platform must generate
+Audience
+Required outputs
+Respondent-facing
+• Completed assessment confirmation
+• Option to download PDF or DOCX report
+• Optional emailed copy of results
+Admin-facing
+• Dashboard of active and completed assessments
+• Evidence register
+• Review queue for high-risk or low-confidence assessments
+Executive-facing
+• Overall score and maturity band
+• Domain heatmap
+• Top strengths, gaps, blockers, and roadmap
+Appendix outputs
+• Scoring method
+• Question responses
+• Evidence appendix
+• Source index with links to public materials
+
+Minimum report structure
+1. Cover page with respondent, organisation, selected scope, and date.
+2. Executive summary with overall score, maturity band, and key message.
+3. Domain scorecard and heatmap.
+4. Top strengths, top gaps, and blockers to scale.
+5. Priority recommendations with 90 / 180 / 365 day actions.
+6. Appendix with scoring method, evidence confidence, and cited source index.
+8. Functional requirements
+• Allow creation of assessment templates with configurable domains, weights, maturity bands, and question variants.
+• Collect mandatory respondent information: full name, work email, and organisation; allow optional phone number.
+• Allow tagging and reporting by department, function, region, country, market, and process.
+• Support self-service completion and admin-led completion.
+• Store comments, supporting evidence, and interviewer notes against questions or domains.
+• Generate downloadable PDF and DOCX reports and a linked source index.
+• Export structured raw data for analytics or CRM hand-off.
+• Allow benchmark overlays by sector or peer group when benchmark data exists.
+• Log every score override, approval, and report generation event for auditability.
+Non-functional requirements
+• Low-friction experience; first completion of the core survey should take under 18 minutes.
+• Role-based access control separating respondent, admin, reviewer, and platform owner permissions.
+• Clear privacy notice and consent capture for personal information and uploaded evidence.
+• Mobile-friendly questionnaire and desktop-first reporting.
+• Support multiple geographies and simple localisation of labels, scale descriptions, and legal text.
+• Template versioning so historic assessments remain reproducible even when the questionnaire changes.
+9. Technical architecture and data model
+Suggested implementation stack
+Component
+Recommendation
+Frontend
+Next.js or React application with multi-step forms, progress save, and admin dashboard.
+Backend
+Node.js or Python API for orchestration, scoring, report generation, and source management.
+Workflow layer
+Queue or workflow engine for agent tasks, retries, approvals, and notifications.
+Data store
+PostgreSQL for responses, scores, users, templates, evidence metadata, and audit events.
+Object store
+Secure file storage for uploads, interview summaries, and generated documents.
+LLM / agent layer
+Supervisor pattern with specialist prompts, structured outputs, and tool restrictions.
+Document generation
+HTML-to-PDF and DOCX templating pipeline for the downloadable report pack.
+
+Core data objects
+Object
+Purpose
+User
+Respondent or administrator profile including name, email, organisation, and role.
+Assessment
+Top-level record containing selected scope, status, template version, and timestamps.
+Scope tags
+Department, region, country, market, and process attributes linked to the assessment.
+Question response
+Answer, free text, evidence request, confidence, and scoring metadata.
+Interview
+Interview type, participants, notes, summary, and extracted findings.
+Evidence item
+File, URL, note, or policy linked to one or more domains or questions.
+Scorecard
+Domain and overall scores, maturity band, overrides, and rationale.
+Report artefact
+Generated PDF or DOCX and its metadata.
+Source item
+Public reference used in the source index, with title, publisher, summary, and link.
+Audit event
+Who changed what, when, and why.
+
+Evaluation and guardrails for the agent layer
+• Use structured JSON outputs between agents so scoring, evidence linking, and report generation are deterministic.
+• Test prompts against contradictory, inflated, and incomplete responses to reduce false confidence.
+• Restrict agents from inventing evidence; unsupported statements must be flagged as self-reported only.
+• Force citation to the internal source library for public references used in the output report.
+• Track latency, completion rate, edit rate, override rate, and disagreement rate between scoring agent and human reviewer.
+10. MVP release plan
+A sensible first release should prove the assessment workflow, the scoring logic, and the download experience before adding ambitious benchmark or continuous-monitoring features.
+Release item
+Scope
+Acceptance criterion
+MVP-1
+Launch one standard questionnaire with the eight domains and a core question set.
+Respondent can complete and submit an assessment with required fields.
+MVP-2
+Add evidence upload / link capture and interviewer note capture.
+Admin can attach evidence and interviews to the assessment record.
+MVP-3
+Implement scoring engine, confidence flags, and maturity banding.
+Platform produces domain and overall scores with an evidence-confidence overlay.
+MVP-4
+Generate a branded PDF or DOCX report and source index.
+User can download the final assessment and the source pack.
+MVP-5
+Add admin review queue, approvals, and audit log.
+High-risk or low-confidence assessments require review before release.
+
+Phase-two enhancements
+• Benchmark views by sector or peer group once enough data exists.
+• Recurring reassessment campaigns and delta analysis.
+• Integration to CRM or customer success platform for lead and follow-up workflows.
+• Sector packs with alternative weights, terminology, and evidence prompts.
+• API access for embedding the assessment inside other portals or partner sites.
+11. Success metrics
+Metric
+Definition
+Completion rate
+Percentage of started assessments that reach submission.
+Time to complete
+Median completion time for the self-service instrument.
+Evidence coverage
+Share of scored domains supported by at least one evidence item.
+Reviewer override rate
+Share of assessments where human review changes the system score materially.
+Report download rate
+Share of completed assessments that result in report download or email delivery.
+Reassessment conversion
+Share of customers who repeat the assessment within a defined period.
+
+12. Source index for public readiness references
+The source pack should sit alongside the assessment rather than inside the respondent workflow. It gives users a curated reading list that explains what good readiness looks like, without forcing them through long consultancy content during the assessment.
+McKinsey - The State of AI: Global Survey 2025: Uses six management-practice dimensions linked to value from AI: strategy, talent, operating model, technology, data, and adoption / scaling. Open source
+Deloitte - Data governance and AI readiness: Stresses that trustworthy, accessible, and usable data is foundational to AI readiness. Open source
+Deloitte - AI Readiness for Government: Provides a readiness structure spanning strategy, people, processes, data, technology and platforms, and ethical implications. Open source
+BCG - Responsible AI: Frames responsible AI implementation through five pillars, reinforcing the need to include governance and risk in maturity scoring. Open source
+McKinsey - Rethinking enterprise architecture for the agentic era: Explains how enterprise architecture must evolve to support agentic workflows. Open source
+McKinsey - Building the foundations for agentic AI at scale: Highlights data, workflow agentification, architecture, and operating model foundations for agentic AI at scale. Open source
+13. Build recommendation
+Build the platform as a controlled agentic workflow rather than a free-form chatbot. The questionnaire, scoring rules, evidence model, templates, and approval gates should remain governed assets. Agents should increase throughput, consistency, and quality; they should not replace the need for clear scoring logic and human sign-off.
+Recommended implementation principle
+• Use agents for bounded reasoning tasks: probe selection, evidence classification, scoring explanation, recommendation drafting, and report assembly.
+• Keep numerical scoring deterministic wherever possible.
+• Treat public consultancy material as a source library, not as live authority injected into the score without review.
+
+
+End of document
